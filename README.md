@@ -1,6 +1,35 @@
 # Diesel Impact Brief
 
 <!-- DIESEL-BRIEF:START -->
+### ⛽ Diesel Impact Brief: week of 2026-11-23
+
+West Coast retail diesel averaged $6.709 for the week of Nov. 23. That's down $0.239 (3.4%) on the week and down $0.62 (8.5%) over four weeks. It's still up 48.6% from a year ago and sits $1.014 above the U.S. average of $5.695. The LA wholesale data ends Sept. 4, so it's older than the retail data. I'm drawing no conclusions from it. Watch for a wholesale update and the retail-minus-wholesale spread. The estimated farm (off-road) price is $5.983, which backs out $0.726 in state and federal excise taxes. That is $1.883 (45.9%) above the $4.10 budget price.
+
+- **Per acre:** Total diesel exposure is $291.67 for citrus (up $107.01 from a year ago), $145.47 for almonds (up $53.37) and $218.50 for table grapes (up $80.16). UC Davis studies show most field work is custom, so the custom fuel share, assumed at 10%, is an estimate. The grape figure leaves out fuel in harvest and haul.
+- **Per load:** A packhouse-to-LA citrus run costs $412.86 in fuel per trip, or $0.3823 per carton (up $0.1251). A feed mill-to-dairy run costs $103.22 per trip, or $4.1286 per ton (up $1.3508).
+
+| Price ($/gal) | Week of | Price | 1 week | 4 weeks | vs a year ago |
+|---|---|---:|---:|---:|---:|
+| West Coast retail | 2026-11-23 | $6.709 | -$0.239 | -$0.620 (-8.5%) | +$2.195 (+48.6%) |
+| U.S. retail | 2026-11-23 | $5.695 | -$0.242 | -$0.657 (-10.3%) | +$1.864 (+48.7%) |
+| LA wholesale (spot) | 2026-09-04 | $5.102 | +$0.572 | +$1.108 (+27.7%) | +$2.591 (+103.2%) |
+| **Farm off-road (est.)** | 2026-11-23 | **$5.983** | | | +$2.195 |
+
+| Crop | Own diesel (gal/acre) | Own diesel $/acre | Fuel in custom work $/acre | Total exposure $/acre | vs a year ago |
+|---|---:|---:|---:|---:|---:|
+| Citrus (navel oranges) | 0 | $0.00 | $291.67 | $291.67 | +$107.01 |
+| Almonds | 10.96 | $65.57 | $79.90 | $145.47 | +$53.37 |
+| Table grapes (Flame Seedless) | 36.52 | $218.50 | $0.00 | $218.50 | +$80.16 |
+
+| Truck lane | Fuel per trip | Fuel cost per unit | vs a year ago |
+|---|---:|---:|---:|
+| Packhouse to LA terminal market (citrus cartons) | $412.86 | $0.382/carton | +$0.125/carton |
+| Feed mill to dairy (bulk feed) | $103.22 | $4.129/ton | +$1.351/ton |
+
+<sub>Prices: U.S. Energy Information Administration via FRED. Farm off-road price = West Coast retail minus California and federal diesel excise ($0.726/gal); sales tax and local differences not modeled. Crop fuel use from UC Davis cost studies (oranges 2021, almonds 2024, Flame Seedless table grapes 2018). Most field work in those studies is custom, so fuel reaches growers through custom rates; the fuel share of custom work (10%) is an assumption. Not trading advice.</sub>
+
+[Full report with sample farm budget impact →](reports/diesel_2026-11-23.md)
+
 <!-- DIESEL-BRIEF:END -->
 
 A weekly AI agent that tracks diesel prices and translates them into what they mean for California agriculture: **cost per acre, freight per carton and per ton, and a farm's budget variance.** It runs every Tuesday after the EIA's Monday diesel update and posts the brief at the top of this README.
