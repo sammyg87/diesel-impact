@@ -1,0 +1,4 @@
+series_id,role,name,source_url
+GASDESWCW,retail_west_coast,West Coast (PADD 5) retail No. 2 diesel,https://fred.stlouisfed.org/series/GASDESWCW
+GASDESW,retail_us,U.S. retail No. 2 diesel,https://fred.stlouisfed.org/series/GASDESW
+WDFUELLA,wholesale_la,Los Angeles ultra-low-sulfur diesel spot (wholesale),https://fred.stlouisfed.org/series/WDFUELLA

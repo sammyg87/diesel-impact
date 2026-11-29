@@ -1,0 +1,4 @@
+crop,direct_diesel_gal_per_acre,custom_fuel_sensitive_usd_per_acre,fuel_share_of_custom,study_diesel_price,sample_farm_acres,source
+Citrus (navel oranges),0.00,1365,0.10,2.80,1200,"UC Davis 2021 Sample Costs, Oranges, SJV South: mature orchard Fuel-Diesel 0.00 gal; custom spray/prune/shred $442 + contract pick & haul $923 per acre; dyed diesel $2.80/gal (excl. excise). Fuel share of custom work is an ASSUMPTION."
+Almonds,10.96,641,0.10,4.80,0,"UC Davis 2024 Sample Costs, Almonds, SJV North: Fuel-Diesel 10.96 gal/acre at $4.80; custom harvest $641/acre. Fuel share of custom work is an ASSUMPTION."
+Table grapes (Flame Seedless),36.52,0,0.10,2.92,600,"UC Davis 2018 Sample Costs, Table Grapes (Flame Seedless), SJV South: Fuel-Diesel 36.52 gal/acre at $2.92 (excise refunded). Grower does own spraying. Harvest bags/boxes/haul ($3,055) is not split between materials and hauling, so its fuel is NOT included."

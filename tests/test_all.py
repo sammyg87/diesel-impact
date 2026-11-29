@@ -1,0 +1,85 @@
+"""Run: python3 tests/test_all.py"""
+import os
+import sys
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from diesel.engine import Diesel
+from diesel.guardrail import check
+
+d = Diesel(ROOT)
+
+
+def test_offroad_backs_out_both_excise_taxes():
+    o = d.offroad()
+    wc = d.s["retail_west_coast"].iloc[-1]
+    assert abs(o["estimated_farm_offroad_price"] - (wc - 0.482 - 0.244)) < 0.001
+
+
+def test_price_changes():
+    p = d.prices()["west_coast_retail"]
+    s = d.s["retail_west_coast"]
+    assert abs(p["change_1_week"] - (s.iloc[-1] - s.iloc[-2])) < 0.001
+    assert abs(p["change_52_weeks"] - (s.iloc[-1] - s.iloc[-53])) < 0.001
+
+
+def test_per_acre_and_farm_math():
+    o = d.offroad()
+    c = next(x for x in d.per_acre() if x["crop"].startswith("Almonds"))
+    now = o["estimated_farm_offroad_price"]
+    assert abs(c["direct_cost_now"] - 10.96 * now) < 0.01
+    assert abs(c["custom_fuel_cost_now"] - 641 * 0.10 / 4.80 * now) < 0.01
+    citrus = next(x for x in d.per_acre() if x["crop"].startswith("Citrus"))
+    assert citrus["direct_cost_now"] == 0 and citrus["custom_fuel_cost_now"] > 0
+    f = d.farm_impact()
+    assert abs(f["annual_variance"] - (f["annual_cost_at_current"] - f["annual_cost_at_budget"])) < 0.01
+
+
+def test_freight_round_trip():
+    f = d.freight_costs()[0]
+    assert f["round_trip_miles"] == 400 and abs(f["gallons_per_trip"] - 400 / 6.5) < 0.1
+
+
+def test_spread_uses_matching_weeks():
+    sp = d.prices()["retail_minus_wholesale"]
+    assert sp["spread"] > 0
+
+
+def test_guardrail():
+    p = d.prices()["west_coast_retail"]
+    assert check(f"West Coast diesel is ${p['price']:.3f}.", {p["price"]}) == []
+    assert check("Diesel hit $9.99.", {p["price"]}) == ["$9.99"]
+
+
+def test_agent_loop_with_fake_model():
+    os.environ.setdefault("ANTHROPIC_API_KEY", "test")
+    from diesel.agent import DieselAgent
+    p = d.prices()["west_coast_retail"]
+    script = [NS(stop_reason="tool_use", content=[NS(type="tool_use", id="t1", name="get_prices", input={})]),
+              NS(stop_reason="end_turn", content=[NS(type="text", text=f"Diesel ${p['price']:.3f}, then $8.88.")]),
+              NS(stop_reason="end_turn", content=[NS(type="text", text=f"Diesel ${p['price']:.3f}.")])]
+    a = DieselAgent(d, verbose=False)
+    a.client = NS(messages=NS(create=lambda **kw: script.pop(0)))
+    text, bad = a.brief()
+    assert bad == [] and "$8.88" not in text
+
+
+def test_readme_block_replaced():
+    from diesel.report import END, START, update_readme
+    f = Path(tempfile.mktemp(suffix=".md"))
+    f.write_text(f"# T\n{START}\nold\n{END}\nrest")
+    update_readme(f, "a")
+    update_readme(f, "b")
+    t = f.read_text()
+    assert t.count(START) == 1 and "old" not in t
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("pass", name)
