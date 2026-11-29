@@ -16,7 +16,7 @@ A weekly AI agent that tracks diesel prices and translates them into what they m
 | Los Angeles wholesale spot (EIA) | Refinery-level price. Retail usually follows it with a lag, so it's a signal to watch |
 | **Farm off-road price (estimate)** | West Coast retail **minus California and federal diesel excise**. Dyed off-road diesel in farm equipment is exempt from both. |
 
-It also draws a **California vs U.S. monthly diesel chart** (EIA monthly retail prices back to 1995) and refreshes it every run. The title is written from the data, so it always describes the latest month.
+It also draws a **California vs U.S. monthly diesel chart** (EIA monthly retail prices back to 1995) and refreshes it every run. The title is written from the data, so it always describes the latest month. A zoomed, 4:5 version for social posts (`reports/ca_diesel_linkedin.png`, 2020 onward) is saved alongside it.
 
 Then it calculates:
 - **Diesel exposure per acre** by crop: the grower's own diesel **plus the fuel inside custom and contract work** (spraying, shredding, harvest, hauling), now and vs a year ago. Own-equipment gallons come from UC Davis cost studies (oranges 2021, almonds 2024, Flame Seedless table grapes 2018). In those studies most field work is custom; the 2021 oranges study shows **0 gallons** of grower diesel in a mature orchard, so most diesel cost reaches growers through custom rates.

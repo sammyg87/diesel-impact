@@ -15,6 +15,7 @@ from diesel.report import build_brief, build_report, update_readme
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
+SOCIAL_START = "2020-01"   # first month in the zoomed, social-media version of the chart
 
 
 def log_run(week, status, flags=0):
@@ -39,6 +40,7 @@ if __name__ == "__main__":
         # The weekly brief is done, but monthly EIA data can still change: always redraw the chart
         # (code only, no AI cost). Git only commits it if the picture actually changed.
         draw(REPORTS / "ca_diesel_monthly.png", ROOT)
+        draw(REPORTS / "ca_diesel_linkedin.png", ROOT, start=SOCIAL_START, size=(8, 10))
         print(f"Week of {d.week_label} already reported; chart refreshed.")
         log_run(d.week_label, "brief skipped (already done); chart refreshed")
         raise SystemExit
@@ -51,6 +53,7 @@ if __name__ == "__main__":
         print(f"Writing the brief for the week of {d.week_label}...")
         text, bad = DieselAgent(d).brief()
     draw(REPORTS / "ca_diesel_monthly.png", ROOT)
+    draw(REPORTS / "ca_diesel_linkedin.png", ROOT, start=SOCIAL_START, size=(8, 10))   # 4:5 for social posts
     report_brief = build_brief(d, text, bad, chart="ca_diesel_monthly.png")          # path relative to reports/
     out.write_text(build_report(d, report_brief))
     readme_brief = build_brief(d, text, bad, chart="reports/ca_diesel_monthly.png")  # path relative to repo root
