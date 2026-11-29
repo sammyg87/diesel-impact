@@ -68,6 +68,17 @@ def test_agent_loop_with_fake_model():
     assert bad == [] and "$8.88" not in text
 
 
+def test_chart_and_monthly_stats():
+    from diesel.chart import CA, US, draw, load, monthly_stats
+    st = monthly_stats(ROOT)
+    w = load(ROOT)
+    assert st["california"] == round(float(w[CA].iloc[-1]), 3)
+    assert abs(st["california_premium"] - (w[CA].iloc[-1] - w[US].iloc[-1])) < 0.001
+    out = Path(tempfile.mktemp(suffix=".png"))
+    draw(out, ROOT)
+    assert out.stat().st_size > 20_000
+
+
 def test_readme_block_replaced():
     from diesel.report import END, START, update_readme
     f = Path(tempfile.mktemp(suffix=".md"))

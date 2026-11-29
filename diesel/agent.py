@@ -8,6 +8,7 @@ import os
 
 import anthropic
 
+from .chart import monthly_stats
 from .engine import Diesel
 from .guardrail import check, collect_numbers
 
@@ -22,6 +23,10 @@ TOOLS = [
     {"name": "get_farm_price", "description": "Estimated farm (dyed, off-road) diesel price: West Coast retail minus "
      "California and federal excise taxes, vs a year ago and vs a budget price.",
      "input_schema": {"type": "object", "properties": {}}},
+    {"name": "get_california_monthly", "description": "EIA monthly average retail diesel for California and the U.S.: "
+     "latest month, California's premium over the U.S., change vs a year ago, whether it is the highest since 2019, "
+     "and the high before this year. This is what the chart shows.",
+     "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_ag_impact", "description": "Diesel exposure per acre by crop: the grower's own diesel (UC Davis cost "
      "studies) plus the fuel part of custom and contract work, change vs a year ago and vs budget; plus fuel cost per "
      "carton and per ton of feed for typical truck lanes.",
@@ -35,7 +40,8 @@ Rules:
 - Every dollar figure and percent must come straight from a tool result. Never compute numbers.
 - Lead with what moved this week and over 4 weeks, then what it means per acre and per load.
 - Mention the farm (off-road) price is an estimate that backs out excise taxes.
-- If the wholesale data is older than the retail data, say so instead of drawing conclusions from it.
+- If the wholesale data is older than the retail data, say so instead of drawing conclusions from it. If it is
+  stale (la_wholesale_is_stale), leave wholesale out of the brief entirely.
 - You may note what to watch (for example the wholesale price or the retail-wholesale spread), but
   make no price predictions and give no buying or hedging advice.
 - Per-acre figures: own-equipment diesel comes from UC Davis cost studies; in those studies most field work is
@@ -43,7 +49,7 @@ Rules:
   estimate. If a crop's source says ILLUSTRATIVE, say so.
 - 120-170 words: one short paragraph plus 2-3 bullets. No headings."""
 
-TASK = "Write this week's Diesel Impact Brief. Use all three tools."
+TASK = "Write this week's Diesel Impact Brief. Use all four tools; mention the California monthly picture in one sentence."
 
 
 class DieselAgent:
@@ -59,6 +65,8 @@ class DieselAgent:
             return d.prices()
         if name == "get_farm_price":
             return d.offroad()
+        if name == "get_california_monthly":
+            return monthly_stats(self.d.root)
         if name == "get_ag_impact":
             return {"per_acre": d.per_acre(), "freight": d.freight_costs()}
         raise ValueError(f"unknown tool {name}")

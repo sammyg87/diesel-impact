@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class Diesel:
     def __init__(self, root: Path | str = ROOT):
         r = Path(root)
+        self.root = r
         d = pd.read_csv(r / "data" / "diesel_weekly.csv", parse_dates=["date"])
         self.series = pd.read_csv(r / "config" / "series.csv").set_index("role")
         self.s = {role: d[d.series_id == row.series_id].set_index("date").value.sort_index()
@@ -80,6 +81,7 @@ class Diesel:
                 "note": "Retail minus LA wholesale on the latest week both exist. A spread far above its usual "
                         "level often narrows as retail catches up to lower wholesale prices."}
         out["la_wholesale_is_older"] = la.index[-1] < wc.index[-1] - pd.Timedelta(days=10)
+        out["la_wholesale_is_stale"] = la.index[-1] < wc.index[-1] - pd.Timedelta(days=42)
         return out
 
     def offroad(self) -> dict:

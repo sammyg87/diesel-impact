@@ -9,6 +9,7 @@ import csv
 from datetime import datetime, timezone
 from pathlib import Path
 
+from diesel.chart import draw
 from diesel.engine import Diesel
 from diesel.report import build_brief, build_report, update_readme
 
@@ -34,7 +35,7 @@ if __name__ == "__main__":
     REPORTS.mkdir(exist_ok=True)
     d = Diesel(ROOT)
     out = REPORTS / f"diesel_{d.week_label}.md"
-    if a.scheduled and out.exists():
+    if a.scheduled and out.exists() and (REPORTS / "ca_diesel_monthly.png").exists():
         print(f"Week of {d.week_label} already reported; no new EIA data yet.")
         log_run(d.week_label, "skipped (already done)")
         raise SystemExit
@@ -46,9 +47,12 @@ if __name__ == "__main__":
         from diesel.agent import DieselAgent
         print(f"Writing the brief for the week of {d.week_label}...")
         text, bad = DieselAgent(d).brief()
-    brief = build_brief(d, text, bad)
-    out.write_text(build_report(d, brief))
-    update_readme(ROOT / "README.md", brief + f"\n[Full report with sample farm budget impact →](reports/{out.name})\n")
+    draw(REPORTS / "ca_diesel_monthly.png", ROOT)
+    report_brief = build_brief(d, text, bad, chart="ca_diesel_monthly.png")          # path relative to reports/
+    out.write_text(build_report(d, report_brief))
+    readme_brief = build_brief(d, text, bad, chart="reports/ca_diesel_monthly.png")  # path relative to repo root
+    update_readme(ROOT / "README.md", readme_brief + f"\n[Full report with sample farm budget impact →](reports/{out.name})\n")
+    brief = readme_brief
     log_run(d.week_label, "ok", len(bad))
     print(brief)
     print(f"Saved reports/{out.name} and updated README")

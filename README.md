@@ -16,6 +16,8 @@ A weekly AI agent that tracks diesel prices and translates them into what they m
 | Los Angeles wholesale spot (EIA) | Refinery-level price. Retail usually follows it with a lag, so it's a signal to watch |
 | **Farm off-road price (estimate)** | West Coast retail **minus California and federal diesel excise**. Dyed off-road diesel in farm equipment is exempt from both. |
 
+It also draws a **California vs U.S. monthly diesel chart** (EIA monthly retail prices since 2019) and refreshes it every run. The title is written from the data, so it always describes the latest month.
+
 Then it calculates:
 - **Diesel exposure per acre** by crop: the grower's own diesel **plus the fuel inside custom and contract work** (spraying, shredding, harvest, hauling), now and vs a year ago. Own-equipment gallons come from UC Davis cost studies (oranges 2021, almonds 2024, Flame Seedless table grapes 2018). In those studies most field work is custom; the 2021 oranges study shows **0 gallons** of grower diesel in a mature orchard, so most diesel cost reaches growers through custom rates.
 - **Fuel cost per carton** (packhouse to LA) and **per ton of feed** (mill to dairy)
@@ -34,11 +36,12 @@ Then it calculates:
 python3 -m pip install -r requirements.txt
 export ANTHROPIC_API_KEY=your-key
 python3 scripts/fetch_prices.py
+python3 scripts/fetch_monthly.py
 python3 run.py              # brief + report, README updated
 python3 run.py --offline    # no key: tables only
 python3 tests/test_all.py
 ```
 
-**Automatic weekly run:** **Settings → Secrets and variables → Actions** → add `ANTHROPIC_API_KEY`. For phone alerts through ntfy, also add `NTFY_TOPIC`. Then **Actions → Weekly diesel impact brief → Run workflow**.
+**Automatic weekly run:** **Settings → Secrets and variables → Actions** → add `ANTHROPIC_API_KEY`. For phone alerts through ntfy, also add `NTFY_TOPIC`. Optionally add `EIA_API_KEY` (free at eia.gov/opendata) so the California monthly prices come from EIA's official API. Without it, the script downloads EIA's public history spreadsheets instead. Then **Actions → Weekly diesel impact brief → Run workflow**.
 
 Prices: U.S. Energy Information Administration via FRED. Fuel-use figures are illustrative, not agronomic advice. Not trading advice.

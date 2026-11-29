@@ -20,6 +20,10 @@ jobs:
         run: pip install -r requirements.txt
       - name: Refresh diesel prices (EIA via FRED)
         run: python scripts/fetch_prices.py
+      - name: Refresh monthly California & U.S. prices (EIA)
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python scripts/fetch_monthly.py
       - name: Tests
         run: python tests/test_all.py
       - name: Write the brief

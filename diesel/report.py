@@ -5,6 +5,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from .chart import table_md
 from .engine import Diesel
 
 START, END = "<!-- DIESEL-BRIEF:START -->", "<!-- DIESEL-BRIEF:END -->"
@@ -31,6 +32,8 @@ def price_table(d: Diesel) -> str:
     rows = ["| Price ($/gal) | Week of | Price | 1 week | 4 weeks | vs a year ago |", "|---|---|---:|---:|---:|---:|"]
     for key, label in (("west_coast_retail", "West Coast retail"), ("us_retail", "U.S. retail"),
                        ("la_wholesale", "LA wholesale (spot)")):
+        if key == "la_wholesale" and p.get("la_wholesale_is_stale"):
+            continue  # hidden while the source is more than 6 weeks behind; returns automatically
         x = p[key]
         rows.append(f"| {label} | {x['date']} | {usd(x['price'], 3)} | {chg(x['change_1_week'], 3)} | "
                     f"{chg(x['change_4_weeks'], 3)} ({pct(x['change_4_weeks_pct'])}) | "
@@ -56,9 +59,10 @@ def impact_table(d: Diesel) -> str:
     return "\n".join(rows)
 
 
-def build_brief(d: Diesel, commentary: str, unverified: list[str]) -> str:
+def build_brief(d: Diesel, commentary: str, unverified: list[str], chart: str | None = None) -> str:
     warn = f"\n> ⚠️ Guardrail: could not verify {', '.join(unverified)}.\n" if unverified else ""
-    return (f"### ⛽ Diesel Impact Brief: week of {d.week_label}\n{warn}\n{commentary}\n\n{price_table(d)}\n\n"
+    img = f"![California vs U.S. monthly diesel prices]({chart})\n\n" if chart else ""
+    return (f"### ⛽ Diesel Impact Brief: week of {d.week_label}\n{warn}\n{commentary}\n\n{img}{price_table(d)}\n\n"
             f"{impact_table(d)}\n\n"
             f"<sub>Prices: U.S. Energy Information Administration via FRED. Farm off-road price = West Coast retail minus "
             f"California and federal diesel excise (${d.tax_total:.3f}/gal); sales tax and local differences not "
@@ -78,7 +82,8 @@ def build_report(d: Diesel, brief_md: str) -> str:
             f"| Annual cost at today's price | {usd(f['annual_cost_at_current'], 0)} |\n"
             f"| **Annualized variance** | **{usd(f['annual_variance'], 0)}** |\n"
             f"| Each 10¢/gal move | {usd(f['per_10_cents'], 0)} per year |\n\n"
-            "_Sample farm: acres and fuel use in config/crops.csv; budget price in config/settings.csv._\n")
+            "_Sample farm: acres and fuel use in config/crops.csv; budget price in config/settings.csv._\n\n"
+            f"## California vs U.S. monthly diesel (EIA)\n\n{table_md(d.root)}\n")
 
 
 def update_readme(readme: Path, block_md: str) -> bool:
