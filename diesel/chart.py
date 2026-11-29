@@ -60,7 +60,8 @@ def draw(out: Path, root: Path = ROOT) -> Path:
     for sid in (US, CA):  # California drawn last, on top
         color, name = SERIES[sid]
         ax.plot(x, w[sid].to_numpy(), color=color, lw=2, solid_joinstyle="round", solid_capstyle="round", label=name, zorder=3)
-        ax.scatter([last], [w[sid].iloc[-1]], s=64, color=color, edgecolor=SURFACE, linewidth=2, zorder=4)
+        ax.scatter([last], [w[sid].iloc[-1]], s=64, color=color, edgecolor=SURFACE, linewidth=2, zorder=4,
+                   clip_on=False)
         ax.annotate(f"{name}  ${w[sid].iloc[-1]:.2f}", (last, w[sid].iloc[-1]), xytext=(10, 0),
                     textcoords="offset points", va="center", color=TEXT, fontsize=10.5, fontweight="bold",
                     annotation_clip=False)
@@ -80,7 +81,14 @@ def draw(out: Path, root: Path = ROOT) -> Path:
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(GRID)
     ax.tick_params(colors=TEXT2, length=0)
-    ax.set_xlim(x[0], last + pd.Timedelta(days=20))    # end labels sit in the right margin
+    # Breathing room after the latest month, and year ticks counted back from the current year so the
+    # current year is always labeled.
+    ax.set_xlim(x[0], last + pd.Timedelta(days=120))
+    yr = last.year
+    step = 4 if yr - x[0].year > 12 else 1
+    ticks = [pd.Timestamp(f"{y}-01-01") for y in range(yr, x[0].year - 1, -step) if pd.Timestamp(f"{y}-01-01") >= x[0]]
+    ax.set_xticks(sorted(ticks))
+    ax.set_xticklabels([t.strftime("%Y") for t in sorted(ticks)])
 
     since = pd.Period(s["data_starts"], "M").strftime("%Y")
     if s["is_highest_in_data"]:
@@ -97,7 +105,7 @@ def draw(out: Path, root: Path = ROOT) -> Path:
     leg = ax.legend(loc="upper left", frameon=False, fontsize=10, labelcolor=TEXT)
     for h in leg.legend_handles:
         h.set_linewidth(2)
-    fig.subplots_adjust(left=0.06, right=0.80, top=0.85, bottom=0.10)
+    fig.subplots_adjust(left=0.06, right=0.78, top=0.85, bottom=0.10)
     out.parent.mkdir(exist_ok=True)
     fig.savefig(out, facecolor=SURFACE)
     plt.close(fig)
