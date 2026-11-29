@@ -39,7 +39,8 @@ def monthly_stats(root: Path = ROOT) -> dict:
         "california_premium": round(float(ca.iloc[-1] - us.iloc[-1]), 3),
         "california_change_vs_year_ago": round(float(ca.iloc[-1] - ca.iloc[-13]), 3) if len(ca) > 12 else None,
         "california_change_vs_year_ago_pct": round(float((ca.iloc[-1] / ca.iloc[-13] - 1) * 100), 1) if len(ca) > 12 else None,
-        "is_highest_since_2019": bool(ca.iloc[-1] >= ca.max()),
+        "data_starts": str(w.index[0]),
+        "is_highest_in_data": bool(ca.iloc[-1] >= ca.max()),
         "high_before_this_year": round(float(prior_peak.max()), 3), "high_before_this_year_month": str(peak_p),
         "source": "EIA monthly retail No. 2 diesel ($/gal), California and U.S.",
     }
@@ -81,13 +82,17 @@ def draw(out: Path, root: Path = ROOT) -> Path:
     ax.tick_params(colors=TEXT2, length=0)
     ax.set_xlim(x[0], last + pd.Timedelta(days=20))    # end labels sit in the right margin
 
-    title = (f"California diesel hit ${s['california']:.2f}/gal in {mon}, the highest since at least 2019"
-             if s["is_highest_since_2019"]
-             else f"California diesel: ${s['california']:.2f}/gal in {mon}")
+    since = pd.Period(s["data_starts"], "M").strftime("%Y")
+    if s["is_highest_in_data"]:
+        title = f"California diesel hits a record ${s['california']:.2f}/gal"
+        sub = f"{mon} monthly average, the highest in EIA records back to {since}. "
+    else:
+        title = f"California diesel: ${s['california']:.2f}/gal in {mon}"
+        sub = f"Monthly average, EIA records back to {since}. "
+    sub += f"California runs ${s['california_premium']:.2f} above the U.S. average."
     fig.text(0.06, 0.95, title, fontsize=15, fontweight="bold", color=TEXT, ha="left")
-    fig.text(0.06, 0.90, f"Monthly average retail No. 2 diesel, $ per gallon. California runs "
-             f"${s['california_premium']:.2f} above the U.S. average.", fontsize=10.5, color=TEXT2, ha="left")
-    fig.text(0.06, 0.02, "Source: U.S. Energy Information Administration (EIA). Retail prices include taxes.",
+    fig.text(0.06, 0.90, sub, fontsize=10.5, color=TEXT2, ha="left")
+    fig.text(0.06, 0.02, "Source: U.S. Energy Information Administration (EIA). Retail prices include taxes; not adjusted for inflation.",
              fontsize=8.5, color=TEXT2, ha="left")
     leg = ax.legend(loc="upper left", frameon=False, fontsize=10, labelcolor=TEXT)
     for h in leg.legend_handles:

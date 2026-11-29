@@ -1,6 +1,6 @@
 """Refresh EIA monthly retail diesel prices for California and the U.S.
 
-  python3 scripts/fetch_monthly.py      # 2019-01 to latest -> data/eia_monthly.csv
+  python3 scripts/fetch_monthly.py      # full history to latest -> data/eia_monthly.csv
 
 With EIA_API_KEY set (free at https://www.eia.gov/opendata/register.php) it uses the
 official EIA API. Without a key it downloads EIA's public history spreadsheets.
@@ -17,7 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "eia_monthly.csv"
-START = "2019-01"
+START = "1994-01"   # full EIA history (California begins Jul 1995)
 SERIES = ["EMD_EPD2D_PTE_SCA_DPG", "EMD_EPD2D_PTE_NUS_DPG"]   # California, U.S.
 API = ("https://api.eia.gov/v2/petroleum/pri/gnd/data/?api_key={key}&frequency=monthly&data[0]=value"
        "&facets[series][]={sid}&start=" + START + "&sort[0][column]=period&sort[0][direction]=asc&length=5000")

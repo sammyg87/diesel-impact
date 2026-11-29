@@ -24,7 +24,8 @@ TOOLS = [
      "California and federal excise taxes, vs a year ago and vs a budget price.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_california_monthly", "description": "EIA monthly average retail diesel for California and the U.S.: "
-     "latest month, California's premium over the U.S., change vs a year ago, whether it is the highest since 2019, "
+     "latest month, California's premium over the U.S., change vs a year ago, whether it is the highest in EIA "
+     "records (data_starts says how far back), "
      "and the high before this year. This is what the chart shows.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_ag_impact", "description": "Diesel exposure per acre by crop: the grower's own diesel (UC Davis cost "
