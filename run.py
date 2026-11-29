@@ -35,9 +35,12 @@ if __name__ == "__main__":
     REPORTS.mkdir(exist_ok=True)
     d = Diesel(ROOT)
     out = REPORTS / f"diesel_{d.week_label}.md"
-    if a.scheduled and out.exists() and (REPORTS / "ca_diesel_monthly.png").exists():
-        print(f"Week of {d.week_label} already reported; no new EIA data yet.")
-        log_run(d.week_label, "skipped (already done)")
+    if a.scheduled and out.exists():
+        # The weekly brief is done, but monthly EIA data can still change: always redraw the chart
+        # (code only, no AI cost). Git only commits it if the picture actually changed.
+        draw(REPORTS / "ca_diesel_monthly.png", ROOT)
+        print(f"Week of {d.week_label} already reported; chart refreshed.")
+        log_run(d.week_label, "brief skipped (already done); chart refreshed")
         raise SystemExit
     if a.offline:
         w = d.prices()["west_coast_retail"]
