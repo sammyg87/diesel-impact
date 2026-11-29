@@ -20,6 +20,7 @@ It also draws a **California vs U.S. monthly diesel chart** (EIA monthly retail 
 
 Then it calculates:
 - **Diesel exposure per acre** by crop: the grower's own diesel **plus the fuel inside custom and contract work** (spraying, shredding, harvest, hauling), now and vs a year ago. Own-equipment gallons come from UC Davis cost studies (oranges 2021, almonds 2024, Flame Seedless table grapes 2018). In those studies most field work is custom; the 2021 oranges study shows **0 gallons** of grower diesel in a mature orchard, so most diesel cost reaches growers through custom rates.
+- **What the spike alone has cost per acre**: diesel used per acre × the rise in the farm diesel price since three baselines: before the 2026 spike (Feb 2026), last year's average, and a year ago. Baselines use the excise tax in effect at the time; the window is set in `config/settings.csv`.
 - **Fuel cost per carton** (packhouse to LA) and **per ton of feed** (mill to dairy)
 - **Sample farm budget impact**: annual diesel cost at today's price vs budget, and what each 10¢/gal move costs
 

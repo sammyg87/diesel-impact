@@ -29,7 +29,8 @@ TOOLS = [
      "and the high before this year. This is what the chart shows.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_ag_impact", "description": "Diesel exposure per acre by crop: the grower's own diesel (UC Davis cost "
-     "studies) plus the fuel part of custom and contract work, change vs a year ago and vs budget; plus fuel cost per "
+     "studies) plus the fuel part of custom and contract work; the per-acre cost increase from the diesel price alone "
+     "vs the pre-spike baseline, last year's average and a year ago (with the baseline prices); plus fuel cost per "
      "carton and per ton of feed for typical truck lanes.",
      "input_schema": {"type": "object", "properties": {}}},
 ]
@@ -39,7 +40,8 @@ packers, dairies, feed and trucking. Plain, practical, neutral.
 
 Rules:
 - Every dollar figure and percent must come straight from a tool result. Never compute numbers.
-- Lead with what moved this week and over 4 weeks, then what it means per acre and per load.
+- Lead with what moved this week and over 4 weeks, then what it means per acre and per load. For per acre,
+  lead with the increase since the pre-spike baseline: what the 2026 diesel spike alone has cost per acre.
 - Mention the farm (off-road) price is an estimate that backs out excise taxes.
 - If the wholesale data is older than the retail data, say so instead of drawing conclusions from it. If it is
   stale (la_wholesale_is_stale), leave wholesale out of the brief entirely.
@@ -69,7 +71,7 @@ class DieselAgent:
         if name == "get_california_monthly":
             return monthly_stats(self.d.root)
         if name == "get_ag_impact":
-            return {"per_acre": d.per_acre(), "freight": d.freight_costs()}
+            return {"baselines": d.baselines(), "per_acre": d.per_acre(), "freight": d.freight_costs()}
         raise ValueError(f"unknown tool {name}")
 
     def _loop(self, messages: list) -> str:

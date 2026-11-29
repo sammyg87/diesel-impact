@@ -1,2 +1,5 @@
 setting,value,description
 budget_offroad_price,4.10,"Sample farm's budgeted farm (off-road) diesel price, $/gal. Replace with your own."
+baseline_window_start,2026-02-01,"Pre-spike baseline: average farm price over this window"
+baseline_window_end,2026-02-28,
+baseline_window_label,Feb 2026 (pre-spike),

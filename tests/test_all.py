@@ -17,7 +17,7 @@ d = Diesel(ROOT)
 def test_offroad_backs_out_both_excise_taxes():
     o = d.offroad()
     wc = d.s["retail_west_coast"].iloc[-1]
-    assert abs(o["estimated_farm_offroad_price"] - (wc - 0.482 - 0.244)) < 0.001
+    assert abs(o["estimated_farm_offroad_price"] - (wc - 0.482 - 0.244)) < 0.001  # Jul 2026 CA rate
 
 
 def test_price_changes():
@@ -37,6 +37,13 @@ def test_per_acre_and_farm_math():
     assert citrus["direct_cost_now"] == 0 and citrus["custom_fuel_cost_now"] > 0
     f = d.farm_impact()
     assert abs(f["annual_variance"] - (f["annual_cost_at_current"] - f["annual_cost_at_budget"])) < 0.01
+
+
+def test_spike_impact_is_gallons_times_price_rise():
+    b = d.baselines()
+    c = next(x for x in d.per_acre() if x["crop"].startswith("Table grapes"))
+    assert abs(c["increase_vs_pre_spike_per_acre"] - 36.52 * b["pre_spike"]["increase_per_gallon"]) < 0.01
+    assert d.tax_on("2026-02-10") == 0.71 and d.tax_on("2026-11-23") == 0.726
 
 
 def test_freight_round_trip():

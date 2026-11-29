@@ -45,12 +45,21 @@ def price_table(d: Diesel) -> str:
 
 
 def impact_table(d: Diesel) -> str:
-    rows = ["| Crop | Own diesel (gal/acre) | Own diesel $/acre | Fuel in custom work $/acre | Total exposure $/acre | vs a year ago |",
-            "|---|---:|---:|---:|---:|---:|"]
+    base = d.baselines()
+    cols = [(k, v["label"]) for k, v in base.items() if isinstance(v, dict)]
+    order = {"pre_spike": 0, "prior_year_avg": 1, "year_ago": 2}
+    cols.sort(key=lambda kv: order.get(kv[0], 9))
+    rows = ["| Crop | Own diesel (gal/acre) | Diesel exposure now $/acre | "
+            + " | ".join(f"Increase vs {lab}" for _, lab in cols) + " |",
+            "|---|---:|---:|" + "---:|" * len(cols)]
     for x in d.per_acre():
-        rows.append(f"| {x['crop']} | {x['direct_gal_per_acre']:g} | {usd(x['direct_cost_now'])} | "
-                    f"{usd(x['custom_fuel_cost_now'])} | {usd(x['total_diesel_exposure_now'])} | "
-                    f"{chg(x['change_vs_year_ago_per_acre'])} |")
+        rows.append(f"| {x['crop']} | {x['direct_gal_per_acre']:g} | {usd(x['total_diesel_exposure_now'])} | "
+                    + " | ".join(chg(x[f'increase_vs_{k}_per_acre']) for k, _ in cols) + " |")
+    rows.append("")
+    rows.append("_Increase = diesel used per acre (own equipment + fuel inside custom work) × the rise in the farm "
+                "diesel price since that baseline: " + "; ".join(
+                    f"{lab} ${base[k]['price']:.3f}/gal (+${base[k]['increase_per_gallon']:.3f})" for k, lab in cols)
+                + f"; now ${base['now']:.3f}._")
     rows += ["", "| Truck lane | Fuel per trip | Fuel cost per unit | vs a year ago |", "|---|---:|---:|---:|"]
     for f in d.freight_costs():
         unit = next(k.split("fuel_cost_per_")[1] for k in f if k.startswith("fuel_cost_per_") and k != "fuel_cost_per_trip")
@@ -81,7 +90,9 @@ def build_report(d: Diesel, brief_md: str) -> str:
             f"| Annual cost at budget | {usd(f['annual_cost_at_budget'], 0)} |\n"
             f"| Annual cost at today's price | {usd(f['annual_cost_at_current'], 0)} |\n"
             f"| **Annualized variance** | **{usd(f['annual_variance'], 0)}** |\n"
-            f"| Each 10¢/gal move | {usd(f['per_10_cents'], 0)} per year |\n\n"
+            f"| Each 10¢/gal move | {usd(f['per_10_cents'], 0)} per year |\n"
+            + "".join(f"| Annual increase vs {lab} | {usd(v, 0)} |\n" for lab, v in f["annual_increase_vs"].items())
+            + "\n"
             "_Sample farm: acres and fuel use in config/crops.csv; budget price in config/settings.csv._\n\n"
             f"## California vs U.S. monthly diesel (EIA)\n\n{table_md(d.root)}\n")
 
