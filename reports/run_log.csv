@@ -6,3 +6,4 @@ run_at_utc,week,status,guardrail_flags
 2026-11-29T19:32:38+00:00,2026-11-23,skipped (already done),0
 2026-11-29T19:37:34+00:00,2026-11-23,skipped (already done),0
 2026-11-29T19:43:03+00:00,2026-11-23,brief skipped (already done); chart refreshed,0
+2026-11-29T19:52:48+00:00,2026-11-23,brief skipped (already done); chart refreshed,0
