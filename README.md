@@ -1,6 +1,39 @@
 # Diesel Impact Brief
 
 <!-- DIESEL-BRIEF:START -->
+### ⛽ Diesel Impact Brief: week of 2026-11-30
+
+West Coast retail diesel fell to $6.501 a gallon this week, down $0.208 (3.1%) from last week and down $0.771 (10.6%) over four weeks. It is still well below the Sept. 21 peak of $7.456. The estimated farm (off-road) price is $5.775, about 40.9% over the $4.10 budget. It is an estimate that backs out $0.726 of state and federal excise taxes. EIA's November monthly average for California is $7.665, up 54.1% from a year ago, but it is not the highest in the data, which starts in 1995.
+
+- **Per acre:** The 2026 spike alone, measured against the February pre-spike baseline, has added about $101.64 per acre for navel oranges, $76.14 for table grapes and $50.70 for almonds. Citrus and almond figures depend on custom work, where the fuel share is an estimate (10%). Table grape figures exclude fuel in harvest hauling.
+- **Per load:** Fuel on a 400-mile packhouse-to-LA citrus run is about $0.3704 per carton, up $0.1174 from a year ago. A 100-mile feed haul is about $4.0006 per ton, up $1.2677.
+- **Watch:** Whether retail keeps falling from the September peak.
+
+![California vs U.S. monthly diesel prices](reports/ca_diesel_monthly.png)
+
+| Price ($/gal) | Week of | Price | 1 week | 4 weeks | vs a year ago |
+|---|---|---:|---:|---:|---:|
+| West Coast retail | 2026-11-30 | $6.501 | -$0.208 | -$0.771 (-10.6%) | +$2.060 (+46.4%) |
+| U.S. retail | 2026-11-30 | $5.474 | -$0.221 | -$0.818 (-13.0%) | +$1.716 (+45.7%) |
+| **Farm off-road (est.)** | 2026-11-30 | **$5.775** | | | +$2.044 |
+
+| Crop | Own diesel (gal/acre) | Diesel exposure now $/acre | Increase vs Feb 2026 (pre-spike) | Increase vs 2025 average | Increase vs a year ago |
+|---|---:|---:|---:|---:|---:|
+| Citrus (navel oranges) | 0 | $281.53 | +$101.64 | +$103.20 | +$99.64 |
+| Almonds | 10.96 | $140.41 | +$50.70 | +$51.47 | +$49.70 |
+| Table grapes (Flame Seedless) | 36.52 | $210.90 | +$76.14 | +$77.31 | +$74.65 |
+
+_Increase = diesel used per acre (own equipment + fuel inside custom work) × the rise in the farm diesel price since that baseline: Feb 2026 (pre-spike) $3.690/gal (+$2.085); 2025 average $3.658/gal (+$2.117); a year ago $3.731/gal (+$2.044); now $5.775._
+
+| Truck lane | Fuel per trip | Fuel cost per unit | vs a year ago |
+|---|---:|---:|---:|
+| Packhouse to LA terminal market (citrus cartons) | $400.06 | $0.370/carton | +$0.117/carton |
+| Feed mill to dairy (bulk feed) | $100.02 | $4.001/ton | +$1.268/ton |
+
+<sub>Prices: U.S. Energy Information Administration via FRED. Farm off-road price = West Coast retail minus California and federal diesel excise ($0.726/gal); sales tax and local differences not modeled. Crop fuel use from UC Davis cost studies (oranges 2021, almonds 2024, Flame Seedless table grapes 2018). Most field work in those studies is custom, so fuel reaches growers through custom rates; the fuel share of custom work (10%) is an assumption. Not trading advice.</sub>
+
+[Full report with sample farm budget impact →](reports/diesel_2026-11-30.md)
+
 <!-- DIESEL-BRIEF:END -->
 
 A weekly AI agent that tracks diesel prices and translates them into what they mean for California agriculture: **cost per acre, freight per carton and per ton, and a farm's budget variance.** It runs every Tuesday after the EIA's Monday diesel update and posts the brief at the top of this README.
